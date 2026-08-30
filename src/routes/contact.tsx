@@ -10,7 +10,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Visit Gadget Zone ZA at 120 Ellman st, Sunderland Ridge, Centurion, or message us on WhatsApp at +27 61 837 2308. Open Mon–Sat, 08:00–17:00.",
+          "Visit Gadget Zone ZA at 120 Ellman st, Sunderland Ridge, Centurion, or message us on WhatsApp at +27 81 007 3517. Open Mon–Sat, 08:00–17:00.",
       },
       { property: "og:title", content: "Contact Gadget Zone ZA" },
       { property: "og:description", content: "Store address, hours and WhatsApp contact for Gadget Zone ZA." },
@@ -37,7 +37,7 @@ function ContactPage() {
             <h2 className="font-semibold">Talk to us</h2>
             <p className="mt-2 text-sm">
               <a href={whatsappLink("Hi Gadget Zone ZA")} target="_blank" rel="noreferrer" className="text-brand">
-                WhatsApp +27 61 837 2308
+                WhatsApp +27 81 007 3517
               </a>
             </p>
             <p className="mt-2 text-sm">

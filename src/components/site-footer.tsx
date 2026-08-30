@@ -22,7 +22,7 @@ export function SiteFooter() {
           <h3 className="font-display text-sm font-bold uppercase tracking-[0.2em] text-brand">Talk to us</h3>
           <p className="mt-3">
             <a href={whatsappLink("Hi Gadget Zone ZA")} target="_blank" rel="noreferrer" className="hover:text-brand">
-              WhatsApp +27 61 837 2308
+              WhatsApp +27 81 007 3517
             </a>
           </p>
           <p className="mt-2">
