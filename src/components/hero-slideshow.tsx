@@ -103,7 +103,7 @@ export function HeroSlideshow() {
               <span>Nationwide South Africa</span>
               <span className="text-brand">
                 <a href={whatsappLink("Hi Gadget Zone ZA")} target="_blank" rel="noreferrer">
-                  +27 61 837 2308
+                  +27 81 007 3517
                 </a>
               </span>
             </span>
