@@ -6,7 +6,7 @@ import { finishYocoCheckout } from "@/lib/yoco.functions";
 import { useCart } from "@/lib/cart";
 import { formatRand, whatsappLink } from "@/lib/phone-images";
 
-type Search = { order?: string; result?: "success" | "cancelled" | "failed" };
+type Search = { order?: string | undefined; result?: "success" | "cancelled" | "failed" | undefined };
 
 export const Route = createFileRoute("/payment")({
   validateSearch: (search: Record<string, unknown>): Search => ({
