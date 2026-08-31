@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { useCart } from "@/lib/cart";
+import { startYocoCheckout } from "@/lib/yoco.functions";
 import { conditionLabel, formatRand, whatsappLink } from "@/lib/phone-images";
+
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
