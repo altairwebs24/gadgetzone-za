@@ -74,7 +74,7 @@ function CartPage() {
     return data.id;
   }
 
-  async function payWithCard(portion: "deposit" | "full") {
+  async function payWithCard() {
     setBusy(true);
     const orderId = await saveOrder();
     if (!orderId) {
@@ -86,7 +86,6 @@ function CartPage() {
         data: {
           orderId,
           amountCents: Math.round(total * 100),
-          portion,
           origin: window.location.origin,
         },
       });
@@ -197,22 +196,14 @@ function CartPage() {
               </div>
 
               <p className="mt-2 text-xs text-muted-foreground">
-                Pay securely by card with Yoco — 50% deposit or the full amount. Delivery nationwide in 2–3 working
-                days.
+                Pay securely by card with Yoco for the full amount. Delivery nationwide in 2–3 working days.
               </p>
               <button
-                onClick={() => payWithCard("deposit")}
+                onClick={payWithCard}
                 disabled={busy}
                 className="mt-5 block w-full rounded-full bg-brand py-3 text-center text-sm font-semibold text-background transition-opacity hover:opacity-90 disabled:opacity-60"
               >
-                {busy ? "Please wait…" : `Pay 50% deposit — ${formatRand(Math.round(total / 2))}`}
-              </button>
-              <button
-                onClick={() => payWithCard("full")}
-                disabled={busy}
-                className="mt-3 block w-full rounded-full border border-border py-3 text-center text-sm font-semibold transition-colors hover:border-brand disabled:opacity-60"
-              >
-                Pay full amount — {formatRand(total)}
+                {busy ? "Please wait…" : `Pay by card — ${formatRand(total)}`}
               </button>
               <button
                 onClick={checkout}
