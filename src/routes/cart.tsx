@@ -35,34 +35,73 @@ function CartPage() {
       .map((i) => `• ${i.qty} × ${i.model} (${conditionLabel(i.condition)}) — ${i.storage}, ${i.color} — ${formatRand(i.price * i.qty)}`)
       .join("\n");
 
-  async function checkout() {
+  async function saveOrder() {
     if (!name.trim() || !phone.trim() || !address.trim()) {
       toast.error("Please fill in your name, phone number and delivery address.");
-      return;
+      return null;
     }
-    setBusy(true);
-    const { error } = await supabase.from("orders").insert({
-      customer_name: name.trim(),
-      phone: phone.trim(),
-      email: email.trim() || null,
-      address: address.trim(),
-      notes: notes.trim() || null,
-      items: items.map((i) => ({
-        slug: i.slug,
-        model: i.model,
-        condition: i.condition,
-        storage: i.storage,
-        color: i.color,
-        price: i.price,
-        qty: i.qty,
-      })),
-      total_zar: total,
-    });
-    setBusy(false);
-    if (error) {
+    const { data, error } = await supabase
+      .from("orders")
+      .insert({
+        customer_name: name.trim(),
+        phone: phone.trim(),
+        email: email.trim() || null,
+        address: address.trim(),
+        notes: notes.trim() || null,
+        items: items.map((i) => ({
+          slug: i.slug,
+          model: i.model,
+          condition: i.condition,
+          storage: i.storage,
+          color: i.color,
+          price: i.price,
+          qty: i.qty,
+        })),
+        total_zar: total,
+      })
+      .select("id")
+      .single();
+
+    if (error || !data) {
       toast.error("Could not save your order. Please try again.");
+      return null;
+    }
+    return data.id;
+  }
+
+  async function payWithCard(portion: "deposit" | "full") {
+    setBusy(true);
+    const orderId = await saveOrder();
+    if (!orderId) {
+      setBusy(false);
       return;
     }
+    try {
+      const res = await startCheckout({
+        data: {
+          orderId,
+          amountCents: Math.round(total * 100),
+          portion,
+          origin: window.location.origin,
+        },
+      });
+      if (!res.url) {
+        setBusy(false);
+        toast.error(res.error ?? "Could not start the payment.");
+        return;
+      }
+      window.location.href = res.url;
+    } catch {
+      setBusy(false);
+      toast.error("Could not start the payment. Please try again.");
+    }
+  }
+
+  async function checkout() {
+    setBusy(true);
+    const orderId = await saveOrder();
+    setBusy(false);
+    if (!orderId) return;
 
     const message =
       `Hi Gadget Zone ZA, I'd like to order:\n${itemLines}\nTotal: ${formatRand(total)}\n\n` +
@@ -74,6 +113,7 @@ function CartPage() {
     window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
     toast.success("Order details sent — finish on WhatsApp.");
   }
+
 
   return (
     <div className="min-h-screen bg-background">
