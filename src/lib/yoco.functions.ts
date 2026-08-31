@@ -6,7 +6,6 @@ const YOCO_API = "https://payments.yoco.com/api/checkouts";
 const startSchema = z.object({
   orderId: z.string().uuid(),
   amountCents: z.number().int().min(200).max(100_000_000),
-  portion: z.enum(["deposit", "full"]),
   origin: z.string().url(),
 });
 
@@ -26,15 +25,14 @@ export const startYocoCheckout = createServerFn({ method: "POST" })
     if (!order) return { error: "Order not found.", url: null };
 
     // Never trust the client amount: recompute from the stored order total.
-    const full = order.total_zar * 100;
-    const amount = data.portion === "deposit" ? Math.round(full / 2) : full;
+    const amount = order.total_zar * 100;
 
     const res = await fetch(YOCO_API, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${secret}`,
         "Content-Type": "application/json",
-        "Idempotency-Key": `${order.id}-${data.portion}-${Date.now()}`,
+        "Idempotency-Key": `${order.id}-${Date.now()}`,
       },
       body: JSON.stringify({
         amount,
@@ -42,7 +40,7 @@ export const startYocoCheckout = createServerFn({ method: "POST" })
         successUrl: `${data.origin}/payment?order=${order.id}&result=success`,
         cancelUrl: `${data.origin}/payment?order=${order.id}&result=cancelled`,
         failureUrl: `${data.origin}/payment?order=${order.id}&result=failed`,
-        metadata: { orderId: order.id, portion: data.portion },
+        metadata: { orderId: order.id },
       }),
     });
 
@@ -54,10 +52,7 @@ export const startYocoCheckout = createServerFn({ method: "POST" })
     const json = (await res.json()) as { id?: string; redirectUrl?: string };
     if (!json.redirectUrl) return { error: "Yoco did not return a payment link.", url: null };
 
-    await supabaseAdmin
-      .from("orders")
-      .update({ status: data.portion === "deposit" ? "awaiting-deposit" : "awaiting-payment" })
-      .eq("id", order.id);
+    await supabaseAdmin.from("orders").update({ status: "awaiting-payment" }).eq("id", order.id);
 
     return { error: null as string | null, url: json.redirectUrl };
   });
@@ -83,7 +78,7 @@ export const finishYocoCheckout = createServerFn({ method: "POST" })
 
     let status = order.status;
     if (data.result === "success") {
-      status = order.status === "awaiting-deposit" ? "deposit-paid" : "paid";
+      status = "paid";
     } else if (order.status.startsWith("awaiting")) {
       status = data.result === "cancelled" ? "new" : "payment-failed";
     }
