@@ -192,15 +192,31 @@ function CartPage() {
               </div>
 
               <p className="mt-2 text-xs text-muted-foreground">
-                Orders are confirmed with a 50% deposit. Delivery nationwide in 2–3 working days.
+                Pay securely by card with Yoco — 50% deposit or the full amount. Delivery nationwide in 2–3 working
+                days.
               </p>
+              <button
+                onClick={() => payWithCard("deposit")}
+                disabled={busy}
+                className="mt-5 block w-full rounded-full bg-brand py-3 text-center text-sm font-semibold text-background transition-opacity hover:opacity-90 disabled:opacity-60"
+              >
+                {busy ? "Please wait…" : `Pay 50% deposit — ${formatRand(Math.round(total / 2))}`}
+              </button>
+              <button
+                onClick={() => payWithCard("full")}
+                disabled={busy}
+                className="mt-3 block w-full rounded-full border border-border py-3 text-center text-sm font-semibold transition-colors hover:border-brand disabled:opacity-60"
+              >
+                Pay full amount — {formatRand(total)}
+              </button>
               <button
                 onClick={checkout}
                 disabled={busy}
-                className="mt-5 block w-full rounded-full bg-ink py-3 text-center text-sm font-semibold text-background transition-colors hover:bg-brand disabled:opacity-60"
+                className="mt-3 block w-full rounded-full bg-ink py-3 text-center text-sm font-semibold text-background transition-colors hover:bg-brand disabled:opacity-60"
               >
-                {busy ? "Placing order…" : "Continue to WhatsApp checkout"}
+                {busy ? "Placing order…" : "Or order on WhatsApp"}
               </button>
+
               <button onClick={clear} className="mt-3 w-full text-xs font-semibold text-muted-foreground hover:text-brand">
                 Clear cart
               </button>
