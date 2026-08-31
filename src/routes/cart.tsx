@@ -26,6 +26,8 @@ export const Route = createFileRoute("/cart")({
 
 function CartPage() {
   const { items, total, setQty, remove, clear } = useCart();
+  const startCheckout = useServerFn(startYocoCheckout);
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
