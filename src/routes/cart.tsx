@@ -14,7 +14,7 @@ export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
       { title: "Your cart | Gadget Zone ZA" },
-      { name: "description", content: "Review the iPhones in your Gadget Zone ZA cart and check out over WhatsApp." },
+      { name: "description", content: "Review the iPhones in your Gadget Zone ZA cart and pay securely by card." },
       { property: "og:title", content: "Your cart | Gadget Zone ZA" },
       { property: "og:description", content: "Review your selected iPhones and complete your order." },
       { property: "og:type", content: "website" },
@@ -34,11 +34,6 @@ function CartPage() {
   const [address, setAddress] = useState("");
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
-
-  const itemLines =
-    items
-      .map((i) => `• ${i.qty} × ${i.model} (${conditionLabel(i.condition)}) — ${i.storage}, ${i.color} — ${formatRand(i.price * i.qty)}`)
-      .join("\n");
 
   async function saveOrder() {
     if (!name.trim() || !phone.trim() || !address.trim()) {
@@ -192,14 +187,6 @@ function CartPage() {
               >
                 {busy ? "Please wait…" : `Pay by card — ${formatRand(total)}`}
               </button>
-              <button
-                onClick={checkout}
-                disabled={busy}
-                className="mt-3 block w-full rounded-full bg-ink py-3 text-center text-sm font-semibold text-background transition-colors hover:bg-brand disabled:opacity-60"
-              >
-                {busy ? "Placing order…" : "Or order on WhatsApp"}
-              </button>
-
               <button onClick={clear} className="mt-3 w-full text-xs font-semibold text-muted-foreground hover:text-brand">
                 Clear cart
               </button>
