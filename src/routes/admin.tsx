@@ -445,6 +445,13 @@ function OrdersPanel() {
               ))}
             </ul>
             <p className="mt-2 font-semibold">{formatRand(o.total_zar)}</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Reference <span className="font-mono uppercase">{o.id.slice(-8)}</span> · status {o.status}
+            </p>
+            <OrderTracking
+              order={o}
+              onSaved={() => queryClient.invalidateQueries({ queryKey: ["orders"] })}
+            />
           </div>
         ))}
         {!isLoading && list.length === 0 && <p className="text-sm text-muted-foreground">No orders yet.</p>}
