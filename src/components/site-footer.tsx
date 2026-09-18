@@ -36,6 +36,12 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-background/60">
           <span>© {new Date().getFullYear()} Gadget Zone ZA. All rights reserved.</span>
           <Link
+            to="/track"
+            className="rounded-full border border-background/30 px-4 py-2 font-semibold text-background/80 transition-colors hover:border-brand hover:text-brand"
+          >
+            Track my order
+          </Link>
+          <Link
             to="/admin"
             className="rounded-full border border-background/30 px-4 py-2 font-semibold text-background/80 transition-colors hover:border-brand hover:text-brand"
           >

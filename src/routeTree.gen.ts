@@ -19,6 +19,7 @@ import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as PreOwnedRouteImport } from './routes/pre-owned'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as TrackRouteImport } from './routes/track'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as ApiPublicProductImageIdRouteImport } from './routes/api/public/product-image/$id'
 
@@ -72,6 +73,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrackRoute = TrackRouteImport.update({
+  id: '/track',
+  path: '/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductSlugRoute = ProductSlugRouteImport.update({
   id: '/product/$slug',
   path: '/product/$slug',
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/payment': typeof PaymentRoute
   '/pre-owned': typeof PreOwnedRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/track': typeof TrackRoute
   '/product/$slug': typeof ProductSlugRoute
   '/api/public/product-image/$id': typeof ApiPublicProductImageIdRoute
 }
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/payment': typeof PaymentRoute
   '/pre-owned': typeof PreOwnedRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/track': typeof TrackRoute
   '/product/$slug': typeof ProductSlugRoute
   '/api/public/product-image/$id': typeof ApiPublicProductImageIdRoute
 }
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   '/payment': typeof PaymentRoute
   '/pre-owned': typeof PreOwnedRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/track': typeof TrackRoute
   '/product/$slug': typeof ProductSlugRoute
   '/api/public/product-image/$id': typeof ApiPublicProductImageIdRoute
 }
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
     | '/payment'
     | '/pre-owned'
     | '/reset-password'
+    | '/track'
     | '/product/$slug'
     | '/api/public/product-image/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/payment'
     | '/pre-owned'
     | '/reset-password'
+    | '/track'
     | '/product/$slug'
     | '/api/public/product-image/$id'
   id:
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/payment'
     | '/pre-owned'
     | '/reset-password'
+    | '/track'
     | '/product/$slug'
     | '/api/public/product-image/$id'
   fileRoutesById: FileRoutesById
@@ -182,6 +194,7 @@ export interface RootRouteChildren {
   PaymentRoute: typeof PaymentRoute
   PreOwnedRoute: typeof PreOwnedRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  TrackRoute: typeof TrackRoute
   ProductSlugRoute: typeof ProductSlugRoute
   ApiPublicProductImageIdRoute: typeof ApiPublicProductImageIdRoute
 }
@@ -258,6 +271,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/track': {
+      id: '/track'
+      path: '/track'
+      fullPath: '/track'
+      preLoaderRoute: typeof TrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product/$slug': {
       id: '/product/$slug'
       path: '/product/$slug'
@@ -286,6 +306,7 @@ const rootRouteChildren: RootRouteChildren = {
   PaymentRoute: PaymentRoute,
   PreOwnedRoute: PreOwnedRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  TrackRoute: TrackRoute,
   ProductSlugRoute: ProductSlugRoute,
   ApiPublicProductImageIdRoute: ApiPublicProductImageIdRoute,
 }

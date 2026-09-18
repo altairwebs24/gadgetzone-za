@@ -38,6 +38,9 @@ export type Database = {
           phone: string
           status: string
           total_zar: number
+          tracking_code: string | null
+          tracking_note: string | null
+          tracking_updated_at: string | null
         }
         Insert: {
           address: string
@@ -50,6 +53,9 @@ export type Database = {
           phone: string
           status?: string
           total_zar?: number
+          tracking_code?: string | null
+          tracking_note?: string | null
+          tracking_updated_at?: string | null
         }
         Update: {
           address?: string
@@ -62,6 +68,9 @@ export type Database = {
           phone?: string
           status?: string
           total_zar?: number
+          tracking_code?: string | null
+          tracking_note?: string | null
+          tracking_updated_at?: string | null
         }
         Relationships: []
       }
@@ -113,6 +122,20 @@ export type Database = {
     }
     Functions: {
       is_admin: { Args: never; Returns: boolean }
+      track_order: {
+        Args: { _phone: string; _reference: string }
+        Returns: {
+          created_at: string
+          customer_name: string
+          items: Json
+          reference: string
+          status: string
+          total_zar: number
+          tracking_code: string
+          tracking_note: string
+          tracking_updated_at: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
