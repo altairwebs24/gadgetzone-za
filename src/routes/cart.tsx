@@ -67,15 +67,14 @@ function CartPage() {
           qty: i.qty,
         })),
         total_zar: total,
-      })
-      .select("id")
-      .single();
+      });
 
-    if (error || !data) {
+    if (error) {
+      console.error("Order insert failed", error);
       toast.error("Could not save your order. Please try again.");
       return null;
     }
-    return data.id;
+    return orderId;
   }
 
   async function payWithCard() {
