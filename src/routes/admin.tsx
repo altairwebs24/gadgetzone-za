@@ -103,6 +103,7 @@ function AdminPage() {
 
       <main className="mx-auto max-w-5xl space-y-4 px-5 py-10">
         <OrdersPanel />
+        <AdminsPanel />
         <AddProductPanel onChange={refresh} />
         {(products ?? []).map((product) => (
           <AdminRow key={product.id} product={product} onChange={refresh} />
@@ -229,6 +230,84 @@ function AddProductPanel({ onChange }: { onChange: () => void }) {
   );
 }
 
+function AdminsPanel() {
+  const queryClient = useQueryClient();
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const { data: admins, isLoading } = useQuery({
+    queryKey: ["admin-emails"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("admin_emails").select("email").order("email");
+      if (error) throw error;
+      return data as Array<{ email: string }>;
+    },
+  });
+
+  const refresh = () => queryClient.invalidateQueries({ queryKey: ["admin-emails"] });
+
+  async function addAdmin() {
+    const value = email.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) {
+      toast.error("Enter a valid email address");
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase.from("admin_emails").insert({ email: value });
+    setBusy(false);
+    if (error) toast.error(error.message);
+    else {
+      setEmail("");
+      toast.success(`${value} can now sign in as an admin`);
+      refresh();
+    }
+  }
+
+  async function removeAdmin(value: string) {
+    const { error } = await supabase.from("admin_emails").delete().eq("email", value);
+    if (error) toast.error(error.message);
+    else {
+      toast.success(`${value} removed`);
+      refresh();
+    }
+  }
+
+  return (
+    <section className="rounded-2xl border border-border bg-background p-6">
+      <h2 className="text-lg font-bold">Admin access</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Anyone on this list can sign in (or sign up) with that email and manage the store.
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <input
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="new.admin@example.com"
+          className="h-11 min-w-56 flex-1 rounded-xl border border-border bg-secondary px-3 text-sm outline-none focus:border-brand"
+        />
+        <button
+          onClick={addAdmin}
+          disabled={busy}
+          className="h-11 rounded-xl bg-brand px-6 text-sm font-semibold text-primary-foreground disabled:opacity-60"
+        >
+          {busy ? "Adding…" : "Add admin"}
+        </button>
+      </div>
+      <ul className="mt-4 space-y-2">
+        {isLoading && <li className="text-sm text-muted-foreground">Loading…</li>}
+        {(admins ?? []).map((a) => (
+          <li key={a.email} className="flex items-center justify-between rounded-xl bg-secondary px-4 py-2 text-sm">
+            <span>{a.email}</span>
+            <button onClick={() => removeAdmin(a.email)} className="text-xs font-semibold text-muted-foreground underline">
+              Remove
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 type OrderRow = {
   id: string;
   customer_name: string;
@@ -240,9 +319,89 @@ type OrderRow = {
   total_zar: number;
   status: string;
   created_at: string;
+  tracking_code: string | null;
+  tracking_note: string | null;
+  tracking_updated_at: string | null;
 };
 
+const ORDER_STATUSES = [
+  "new",
+  "awaiting-payment",
+  "paid",
+  "packed",
+  "shipped",
+  "out-for-delivery",
+  "delivered",
+  "cancelled",
+  "payment-failed",
+];
+
+function OrderTracking({ order, onSaved }: { order: OrderRow; onSaved: () => void }) {
+  const [status, setStatus] = useState(order.status);
+  const [code, setCode] = useState(order.tracking_code ?? "");
+  const [note, setNote] = useState(order.tracking_note ?? "");
+  const [busy, setBusy] = useState(false);
+
+  async function save() {
+    setBusy(true);
+    const { error } = await supabase
+      .from("orders")
+      .update({
+        status,
+        tracking_code: code.trim() || null,
+        tracking_note: note.trim() || null,
+        tracking_updated_at: new Date().toISOString(),
+      })
+      .eq("id", order.id);
+    setBusy(false);
+    if (error) toast.error(error.message);
+    else {
+      toast.success("Tracking updated — the customer can see it now");
+      onSaved();
+    }
+  }
+
+  return (
+    <div className="mt-3 grid gap-2 rounded-xl bg-secondary p-3 sm:grid-cols-3">
+      <select
+        value={status}
+        onChange={(e) => setStatus(e.target.value)}
+        aria-label="Order status"
+        className="h-10 rounded-lg border border-border bg-background px-2 text-xs outline-none focus:border-brand"
+      >
+        {ORDER_STATUSES.map((s) => (
+          <option key={s} value={s}>
+            {s}
+          </option>
+        ))}
+      </select>
+      <input
+        value={code}
+        onChange={(e) => setCode(e.target.value)}
+        placeholder="Courier tracking number"
+        aria-label="Tracking number"
+        className="h-10 rounded-lg border border-border bg-background px-2 text-xs outline-none focus:border-brand"
+      />
+      <input
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        placeholder="Message to customer"
+        aria-label="Tracking note"
+        className="h-10 rounded-lg border border-border bg-background px-2 text-xs outline-none focus:border-brand"
+      />
+      <button
+        onClick={save}
+        disabled={busy}
+        className="h-10 rounded-lg bg-brand px-4 text-xs font-semibold text-primary-foreground disabled:opacity-60 sm:col-span-3 sm:w-40"
+      >
+        {busy ? "Saving…" : "Update tracking"}
+      </button>
+    </div>
+  );
+}
+
 function OrdersPanel() {
+  const queryClient = useQueryClient();
   const { data: orders, isLoading } = useQuery({
     queryKey: ["orders"],
     queryFn: async () => {
