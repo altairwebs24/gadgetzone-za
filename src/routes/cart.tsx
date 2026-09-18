@@ -45,9 +45,13 @@ function CartPage() {
       toast.error("Please fill in your name, phone number and delivery address.");
       return null;
     }
-    const { data, error } = await supabase
+    // Customers are anonymous: they may insert but not read orders back,
+    // so generate the id here instead of using .select() (which RLS blocks).
+    const orderId = crypto.randomUUID();
+    const { error } = await supabase
       .from("orders")
       .insert({
+        id: orderId,
         customer_name: name.trim(),
         phone: phone.trim(),
         email: email.trim() || null,
