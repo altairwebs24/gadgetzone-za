@@ -1,12 +1,10 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { useCart } from "@/lib/cart";
-import { startYocoCheckout } from "@/lib/yoco.functions";
 import { conditionLabel, formatRand, whatsappLink } from "@/lib/phone-images";
 
 
@@ -26,7 +24,6 @@ export const Route = createFileRoute("/cart")({
 
 function CartPage() {
   const { items, total, setQty, remove, clear } = useCart();
-  const startCheckout = useServerFn(startYocoCheckout);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -72,33 +69,6 @@ function CartPage() {
       return null;
     }
     return data.id;
-  }
-
-  async function payWithCard() {
-    setBusy(true);
-    const orderId = await saveOrder();
-    if (!orderId) {
-      setBusy(false);
-      return;
-    }
-    try {
-      const res = await startCheckout({
-        data: {
-          orderId,
-          amountCents: Math.round(total * 100),
-          origin: window.location.origin,
-        },
-      });
-      if (!res.url) {
-        setBusy(false);
-        toast.error(res.error ?? "Could not start the payment.");
-        return;
-      }
-      window.location.href = res.url;
-    } catch {
-      setBusy(false);
-      toast.error("Could not start the payment. Please try again.");
-    }
   }
 
   async function checkout() {
@@ -196,21 +166,14 @@ function CartPage() {
               </div>
 
               <p className="mt-2 text-xs text-muted-foreground">
-                Pay securely by card with Yoco for the full amount. Delivery nationwide in 2–3 working days.
+                Payment is arranged on WhatsApp (+27 81 007 3517). Delivery nationwide in 2–3 working days.
               </p>
-              <button
-                onClick={payWithCard}
-                disabled={busy}
-                className="mt-5 block w-full rounded-full bg-brand py-3 text-center text-sm font-semibold text-background transition-opacity hover:opacity-90 disabled:opacity-60"
-              >
-                {busy ? "Please wait…" : `Pay by card — ${formatRand(total)}`}
-              </button>
               <button
                 onClick={checkout}
                 disabled={busy}
-                className="mt-3 block w-full rounded-full bg-ink py-3 text-center text-sm font-semibold text-background transition-colors hover:bg-brand disabled:opacity-60"
+                className="mt-5 block w-full rounded-full bg-brand py-3 text-center text-sm font-semibold text-background transition-opacity hover:opacity-90 disabled:opacity-60"
               >
-                {busy ? "Placing order…" : "Or order on WhatsApp"}
+                {busy ? "Placing order…" : `Order on WhatsApp — ${formatRand(total)}`}
               </button>
 
               <button onClick={clear} className="mt-3 w-full text-xs font-semibold text-muted-foreground hover:text-brand">

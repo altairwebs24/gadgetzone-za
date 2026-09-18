@@ -16,7 +16,6 @@ import { Route as BrandNewRouteImport } from './routes/brand-new'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
-import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as PreOwnedRouteImport } from './routes/pre-owned'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
@@ -57,11 +56,6 @@ const HowItWorksRoute = HowItWorksRouteImport.update({
   path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PaymentRoute = PaymentRouteImport.update({
-  id: '/payment',
-  path: '/payment',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PreOwnedRoute = PreOwnedRouteImport.update({
   id: '/pre-owned',
   path: '/pre-owned',
@@ -91,7 +85,6 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/payment': typeof PaymentRoute
   '/pre-owned': typeof PreOwnedRoute
   '/reset-password': typeof ResetPasswordRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -105,7 +98,6 @@ export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/payment': typeof PaymentRoute
   '/pre-owned': typeof PreOwnedRoute
   '/reset-password': typeof ResetPasswordRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -120,7 +112,6 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/payment': typeof PaymentRoute
   '/pre-owned': typeof PreOwnedRoute
   '/reset-password': typeof ResetPasswordRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -136,7 +127,6 @@ export interface FileRouteTypes {
     | '/cart'
     | '/contact'
     | '/how-it-works'
-    | '/payment'
     | '/pre-owned'
     | '/reset-password'
     | '/product/$slug'
@@ -150,7 +140,6 @@ export interface FileRouteTypes {
     | '/cart'
     | '/contact'
     | '/how-it-works'
-    | '/payment'
     | '/pre-owned'
     | '/reset-password'
     | '/product/$slug'
@@ -164,7 +153,6 @@ export interface FileRouteTypes {
     | '/cart'
     | '/contact'
     | '/how-it-works'
-    | '/payment'
     | '/pre-owned'
     | '/reset-password'
     | '/product/$slug'
@@ -179,7 +167,6 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   ContactRoute: typeof ContactRoute
   HowItWorksRoute: typeof HowItWorksRoute
-  PaymentRoute: typeof PaymentRoute
   PreOwnedRoute: typeof PreOwnedRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ProductSlugRoute: typeof ProductSlugRoute
@@ -237,13 +224,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/payment': {
-      id: '/payment'
-      path: '/payment'
-      fullPath: '/payment'
-      preLoaderRoute: typeof PaymentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/pre-owned': {
       id: '/pre-owned'
       path: '/pre-owned'
@@ -283,7 +263,6 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   ContactRoute: ContactRoute,
   HowItWorksRoute: HowItWorksRoute,
-  PaymentRoute: PaymentRoute,
   PreOwnedRoute: PreOwnedRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ProductSlugRoute: ProductSlugRoute,
