@@ -67,14 +67,29 @@ function PaymentPage() {
               {state.total ? ` (order total ${formatRand(state.total)})` : ""}. We&apos;ll contact you on WhatsApp with
               delivery details — usually 2–3 working days nationwide.
             </p>
-            <a
-              href={whatsappLink("Hi Gadget Zone ZA, I just paid for my order online.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-block rounded-full bg-ink px-6 py-3 text-sm font-semibold text-background"
-            >
-              Message us on WhatsApp
-            </a>
+            {order && (
+              <p className="mt-4 text-sm">
+                Your order reference is{" "}
+                <span className="font-mono font-bold uppercase">{order.slice(-8)}</span> — keep it to track your
+                delivery.
+              </p>
+            )}
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link
+                to="/track"
+                className="inline-block rounded-full bg-brand px-6 py-3 text-sm font-semibold text-primary-foreground"
+              >
+                Track my order
+              </Link>
+              <a
+                href={whatsappLink("Hi Gadget Zone ZA, I just paid for my order online.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block rounded-full bg-ink px-6 py-3 text-sm font-semibold text-background"
+              >
+                Message us on WhatsApp
+              </a>
+            </div>
           </>
         ) : (
           <>
