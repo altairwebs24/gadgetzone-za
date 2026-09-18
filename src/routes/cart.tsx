@@ -35,11 +35,6 @@ function CartPage() {
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const itemLines =
-    items
-      .map((i) => `• ${i.qty} × ${i.model} (${conditionLabel(i.condition)}) — ${i.storage}, ${i.color} — ${formatRand(i.price * i.qty)}`)
-      .join("\n");
-
   async function saveOrder() {
     if (!name.trim() || !phone.trim() || !address.trim()) {
       toast.error("Please fill in your name, phone number and delivery address.");
@@ -192,14 +187,6 @@ function CartPage() {
               >
                 {busy ? "Please wait…" : `Pay by card — ${formatRand(total)}`}
               </button>
-              <button
-                onClick={checkout}
-                disabled={busy}
-                className="mt-3 block w-full rounded-full bg-ink py-3 text-center text-sm font-semibold text-background transition-colors hover:bg-brand disabled:opacity-60"
-              >
-                {busy ? "Placing order…" : "Or order on WhatsApp"}
-              </button>
-
               <button onClick={clear} className="mt-3 w-full text-xs font-semibold text-muted-foreground hover:text-brand">
                 Clear cart
               </button>
