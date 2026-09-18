@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { useCart } from "@/lib/cart";
 import { startYocoCheckout } from "@/lib/yoco.functions";
-import { conditionLabel, formatRand, whatsappLink } from "@/lib/phone-images";
+import { conditionLabel, formatRand } from "@/lib/phone-images";
 
 
 export const Route = createFileRoute("/cart")({
@@ -104,22 +104,6 @@ function CartPage() {
     }
   }
 
-  async function checkout() {
-    setBusy(true);
-    const orderId = await saveOrder();
-    setBusy(false);
-    if (!orderId) return;
-
-    const message =
-      `Hi Gadget Zone ZA, I'd like to order:\n${itemLines}\nTotal: ${formatRand(total)}\n\n` +
-      `Name: ${name.trim()}\nPhone: ${phone.trim()}` +
-      (email.trim() ? `\nEmail: ${email.trim()}` : "") +
-      `\nDelivery address: ${address.trim()}` +
-      (notes.trim() ? `\nNotes: ${notes.trim()}` : "");
-
-    window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
-    toast.success("Order details sent — finish on WhatsApp.");
-  }
 
 
   return (
