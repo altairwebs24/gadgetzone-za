@@ -45,9 +45,13 @@ function CartPage() {
       toast.error("Please fill in your name, phone number and delivery address.");
       return null;
     }
-    const { data, error } = await supabase
+    // Customers are anonymous: they may insert but not read orders back,
+    // so generate the id here instead of using .select() (which RLS blocks).
+    const orderId = crypto.randomUUID();
+    const { error } = await supabase
       .from("orders")
       .insert({
+        id: orderId,
         customer_name: name.trim(),
         phone: phone.trim(),
         email: email.trim() || null,
@@ -63,15 +67,14 @@ function CartPage() {
           qty: i.qty,
         })),
         total_zar: total,
-      })
-      .select("id")
-      .single();
+      });
 
-    if (error || !data) {
+    if (error) {
+      console.error("Order insert failed", error);
       toast.error("Could not save your order. Please try again.");
       return null;
     }
-    return data.id;
+    return orderId;
   }
 
   async function payWithCard() {
