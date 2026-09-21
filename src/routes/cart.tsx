@@ -72,32 +72,18 @@ function CartPage() {
     return orderId;
   }
 
-  async function payWithCard() {
+  async function placeOrder() {
     setBusy(true);
     const orderId = await saveOrder();
     if (!orderId) {
       setBusy(false);
       return;
     }
-    try {
-      const res = await startCheckout({
-        data: {
-          orderId,
-          amountCents: Math.round(total * 100),
-          origin: window.location.origin,
-        },
-      });
-      if (!res.url) {
-        setBusy(false);
-        toast.error(res.error ?? "Could not start the payment.");
-        return;
-      }
-      window.location.href = res.url;
-    } catch {
-      setBusy(false);
-      toast.error("Could not start the payment. Please try again.");
-    }
+    clear();
+    setBusy(false);
+    void navigate({ to: "/order-placed", search: { order: orderId } });
   }
+
 
 
 
