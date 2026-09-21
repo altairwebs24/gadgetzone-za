@@ -1,20 +1,19 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { useCart } from "@/lib/cart";
-import { startYocoCheckout } from "@/lib/yoco.functions";
 import { conditionLabel, formatRand } from "@/lib/phone-images";
+
 
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
       { title: "Your cart | Gadget Zone ZA" },
-      { name: "description", content: "Review the iPhones in your Gadget Zone ZA cart and pay securely by card." },
+      { name: "description", content: "Review the iPhones in your Gadget Zone ZA cart and place your order." },
       { property: "og:title", content: "Your cart | Gadget Zone ZA" },
       { property: "og:description", content: "Review your selected iPhones and complete your order." },
       { property: "og:type", content: "website" },
@@ -26,7 +25,8 @@ export const Route = createFileRoute("/cart")({
 
 function CartPage() {
   const { items, total, setQty, remove, clear } = useCart();
-  const startCheckout = useServerFn(startYocoCheckout);
+  const navigate = useNavigate();
+
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -72,32 +72,18 @@ function CartPage() {
     return orderId;
   }
 
-  async function payWithCard() {
+  async function placeOrder() {
     setBusy(true);
     const orderId = await saveOrder();
     if (!orderId) {
       setBusy(false);
       return;
     }
-    try {
-      const res = await startCheckout({
-        data: {
-          orderId,
-          amountCents: Math.round(total * 100),
-          origin: window.location.origin,
-        },
-      });
-      if (!res.url) {
-        setBusy(false);
-        toast.error(res.error ?? "Could not start the payment.");
-        return;
-      }
-      window.location.href = res.url;
-    } catch {
-      setBusy(false);
-      toast.error("Could not start the payment. Please try again.");
-    }
+    clear();
+    setBusy(false);
+    void navigate({ to: "/order-placed", search: { order: orderId } });
   }
+
 
 
 
@@ -178,15 +164,16 @@ function CartPage() {
               </div>
 
               <p className="mt-2 text-xs text-muted-foreground">
-                Pay securely by card with Yoco for the full amount. Delivery nationwide in 2–3 working days.
+                We&apos;ll contact you on WhatsApp to confirm payment. Delivery nationwide in 2–3 working days.
               </p>
               <button
-                onClick={payWithCard}
+                onClick={placeOrder}
                 disabled={busy}
                 className="mt-5 block w-full rounded-full bg-brand py-3 text-center text-sm font-semibold text-background transition-opacity hover:opacity-90 disabled:opacity-60"
               >
-                {busy ? "Please wait…" : `Pay by card — ${formatRand(total)}`}
+                {busy ? "Please wait…" : `Place order — ${formatRand(total)}`}
               </button>
+
               <button onClick={clear} className="mt-3 w-full text-xs font-semibold text-muted-foreground hover:text-brand">
                 Clear cart
               </button>
