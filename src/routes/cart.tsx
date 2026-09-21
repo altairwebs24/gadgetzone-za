@@ -13,7 +13,7 @@ export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
       { title: "Your cart | Gadget Zone ZA" },
-      { name: "description", content: "Review the iPhones in your Gadget Zone ZA cart and pay securely by card." },
+      { name: "description", content: "Review the iPhones in your Gadget Zone ZA cart and place your order." },
       { property: "og:title", content: "Your cart | Gadget Zone ZA" },
       { property: "og:description", content: "Review your selected iPhones and complete your order." },
       { property: "og:type", content: "website" },
