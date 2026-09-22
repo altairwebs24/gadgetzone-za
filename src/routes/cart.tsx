@@ -170,14 +170,14 @@ function CartPage() {
               </div>
 
               <p className="mt-2 text-xs text-muted-foreground">
-                We&apos;ll contact you on WhatsApp to confirm payment. Delivery nationwide in 2–3 working days.
+                Pay securely by card with Yoco for the full amount. Delivery nationwide in 2–3 working days.
               </p>
               <button
-                onClick={placeOrder}
+                onClick={payWithCard}
                 disabled={busy}
                 className="mt-5 block w-full rounded-full bg-brand py-3 text-center text-sm font-semibold text-background transition-opacity hover:opacity-90 disabled:opacity-60"
               >
-                {busy ? "Please wait…" : `Place order — ${formatRand(total)}`}
+                {busy ? "Please wait…" : `Pay by card — ${formatRand(total)}`}
               </button>
 
               <button onClick={clear} className="mt-3 w-full text-xs font-semibold text-muted-foreground hover:text-brand">
