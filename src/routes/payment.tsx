@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { finishYocoCheckout } from "@/lib/yoco.functions";
-import { WHATSAPP_NUMBER } from "@/lib/phone-images";
+import { WHATSAPP_NUMBER, whatsappLink, formatRand } from "@/lib/phone-images";
 
 type Search = { order?: string | undefined; result?: string | undefined };
 
@@ -25,6 +25,11 @@ export const Route = createFileRoute("/payment")({
 function PaymentPage() {
   const { order, result } = Route.useSearch();
   const [status, setStatus] = useState<string | null>(null);
+  const [paidInfo, setPaidInfo] = useState<{
+    total: number | null;
+    name: string | null;
+  } | null>(null);
+  const [redirected, setRedirected] = useState(false);
 
   useEffect(() => {
     if (
@@ -32,10 +37,24 @@ function PaymentPage() {
       (result === "success" || result === "cancelled" || result === "failed")
     ) {
       finishYocoCheckout({ data: { orderId: order, result } })
-        .then((r) => setStatus(r.status))
+        .then((r) => {
+          setStatus(r.status);
+          if (r.status === "paid") {
+            setPaidInfo({ total: r.totalZar, name: r.customerName });
+          }
+        })
         .catch(() => setStatus(null));
     }
   }, [order, result]);
+
+  // Once the payment is confirmed as received, send the customer straight to
+  // WhatsApp with a prefilled payment-confirmation message.
+  useEffect(() => {
+    if (status === "paid" && !redirected) {
+      setRedirected(true);
+      window.location.href = paymentConfirmedWhatsAppLink(order ?? "", paidInfo);
+    }
+  }, [status, redirected, order, paidInfo]);
 
   const reference = order ? order.slice(-8).toUpperCase() : null;
   const paid = result === "success";
