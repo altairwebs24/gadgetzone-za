@@ -82,6 +82,15 @@ export const finishYocoCheckout = createServerFn({ method: "POST" })
         : data.result === "cancelled"
           ? "new"
           : "payment-failed";
-    await supabaseAdmin.from("orders").update({ status }).eq("id", data.orderId);
-    return { status };
+    const { data: updated } = await supabaseAdmin
+      .from("orders")
+      .update({ status })
+      .eq("id", data.orderId)
+      .select("total_zar, customer_name")
+      .single();
+    return {
+      status,
+      totalZar: updated?.total_zar ?? null,
+      customerName: updated?.customer_name ?? null,
+    };
   });
