@@ -72,16 +72,21 @@ function CartPage() {
     return orderId;
   }
 
-  async function placeOrder() {
+  async function payWithCard() {
     setBusy(true);
     const orderId = await saveOrder();
     if (!orderId) {
       setBusy(false);
       return;
     }
-    clear();
-    setBusy(false);
-    void navigate({ to: "/order-placed", search: { order: orderId } });
+    try {
+      const { redirectUrl } = await startYocoCheckout({ data: { orderId } });
+      window.location.href = redirectUrl;
+    } catch (e) {
+      console.error("Yoco checkout failed", e);
+      toast.error(e instanceof Error ? e.message : "Card payment failed to start. Please try again.");
+      setBusy(false);
+    }
   }
 
 
