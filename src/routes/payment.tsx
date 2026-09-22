@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { finishYocoCheckout } from "@/lib/yoco.functions";
 import { WHATSAPP_NUMBER } from "@/lib/phone-images";
 
-type Search = { order?: string; result?: string };
+type Search = { order?: string | undefined; result?: string | undefined };
 
 export const Route = createFileRoute("/payment")({
   validateSearch: (search: Record<string, unknown>): Search => ({
