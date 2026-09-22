@@ -26,7 +26,6 @@ export const Route = createFileRoute("/cart")({
 
 function CartPage() {
   const { items, total, setQty, remove, clear } = useCart();
-  const navigate = useNavigate();
 
 
   const [name, setName] = useState("");

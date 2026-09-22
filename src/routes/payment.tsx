@@ -9,8 +9,8 @@ type Search = { order?: string; result?: string };
 
 export const Route = createFileRoute("/payment")({
   validateSearch: (search: Record<string, unknown>): Search => ({
-    order: typeof search.order === "string" ? search.order : undefined,
-    result: typeof search.result === "string" ? search.result : undefined,
+    order: typeof search["order"] === "string" ? search["order"] : undefined,
+    result: typeof search["result"] === "string" ? search["result"] : undefined,
   }),
   head: () => ({
     meta: [
