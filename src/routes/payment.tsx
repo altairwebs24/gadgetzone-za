@@ -1,0 +1,95 @@
+import { useEffect, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { finishYocoCheckout } from "@/lib/yoco.functions";
+import { WHATSAPP_NUMBER } from "@/lib/phone-images";
+
+type Search = { order?: string | undefined; result?: string | undefined };
+
+export const Route = createFileRoute("/payment")({
+  validateSearch: (search: Record<string, unknown>): Search => ({
+    order: typeof search["order"] === "string" ? search["order"] : undefined,
+    result: typeof search["result"] === "string" ? search["result"] : undefined,
+  }),
+  head: () => ({
+    meta: [
+      { title: "Payment result | Gadget Zone ZA" },
+      { name: "description", content: "Your Gadget Zone ZA card payment result." },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: PaymentPage,
+});
+
+function PaymentPage() {
+  const { order, result } = Route.useSearch();
+  const [status, setStatus] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (
+      order &&
+      (result === "success" || result === "cancelled" || result === "failed")
+    ) {
+      finishYocoCheckout({ data: { orderId: order, result } })
+        .then((r) => setStatus(r.status))
+        .catch(() => setStatus(null));
+    }
+  }, [order, result]);
+
+  const reference = order ? order.slice(-8).toUpperCase() : null;
+  const paid = result === "success";
+
+  return (
+    <div className="min-h-screen bg-background">
+      <SiteHeader />
+      <main className="mx-auto max-w-2xl px-5 py-20 text-center">
+        <h1 className="text-4xl font-bold">
+          {paid
+            ? "Payment successful"
+            : result === "cancelled"
+              ? "Payment cancelled"
+              : "Payment failed"}
+        </h1>
+        <p className="mt-4 text-sm text-muted-foreground">
+          {paid
+            ? "Thank you! We've received your payment and will start preparing your order."
+            : result === "cancelled"
+              ? "You cancelled the payment. Your order is saved — you can pay again or contact us."
+              : "Something went wrong with the payment. Your order is saved — please try again."}
+        </p>
+        {reference && (
+          <p className="mt-6 rounded-2xl border border-border bg-secondary px-6 py-4 text-sm">
+            Your order reference is{" "}
+            <span className="font-bold tracking-widest">{reference}</span>
+            <br />
+            <span className="text-xs text-muted-foreground">
+              Keep it — you'll need it with your phone number to track your order.
+            </span>
+          </p>
+        )}
+        <div className="mt-8 flex flex-col items-center gap-3">
+          <Link
+            to="/track"
+            className="rounded-full bg-ink px-8 py-3 text-sm font-semibold text-background"
+          >
+            Track my order
+          </Link>
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            target="_blank"
+            rel="noreferrer"
+            className="text-xs font-semibold text-brand hover:underline"
+          >
+            Message us on WhatsApp
+          </a>
+          <Link to="/brand-new" className="text-xs text-muted-foreground hover:text-brand">
+            Continue shopping
+          </Link>
+        </div>
+        {status && <p className="sr-only">Order status: {status}</p>}
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}

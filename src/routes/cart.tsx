@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { useCart } from "@/lib/cart";
+import { startYocoCheckout } from "@/lib/yoco.functions";
 import { conditionLabel, formatRand } from "@/lib/phone-images";
 
 
@@ -25,7 +26,6 @@ export const Route = createFileRoute("/cart")({
 
 function CartPage() {
   const { items, total, setQty, remove, clear } = useCart();
-  const navigate = useNavigate();
 
 
   const [name, setName] = useState("");
@@ -72,16 +72,21 @@ function CartPage() {
     return orderId;
   }
 
-  async function placeOrder() {
+  async function payWithCard() {
     setBusy(true);
     const orderId = await saveOrder();
     if (!orderId) {
       setBusy(false);
       return;
     }
-    clear();
-    setBusy(false);
-    void navigate({ to: "/order-placed", search: { order: orderId } });
+    try {
+      const { redirectUrl } = await startYocoCheckout({ data: { orderId } });
+      window.location.href = redirectUrl;
+    } catch (e) {
+      console.error("Yoco checkout failed", e);
+      toast.error(e instanceof Error ? e.message : "Card payment failed to start. Please try again.");
+      setBusy(false);
+    }
   }
 
 
@@ -164,14 +169,14 @@ function CartPage() {
               </div>
 
               <p className="mt-2 text-xs text-muted-foreground">
-                We&apos;ll contact you on WhatsApp to confirm payment. Delivery nationwide in 2–3 working days.
+                Pay securely by card with Yoco for the full amount. Delivery nationwide in 2–3 working days.
               </p>
               <button
-                onClick={placeOrder}
+                onClick={payWithCard}
                 disabled={busy}
                 className="mt-5 block w-full rounded-full bg-brand py-3 text-center text-sm font-semibold text-background transition-opacity hover:opacity-90 disabled:opacity-60"
               >
-                {busy ? "Please wait…" : `Place order — ${formatRand(total)}`}
+                {busy ? "Please wait…" : `Pay by card — ${formatRand(total)}`}
               </button>
 
               <button onClick={clear} className="mt-3 w-full text-xs font-semibold text-muted-foreground hover:text-brand">
