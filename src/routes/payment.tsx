@@ -7,6 +7,23 @@ import { WHATSAPP_NUMBER, whatsappLink, formatRand } from "@/lib/phone-images";
 
 type Search = { order?: string | undefined; result?: string | undefined };
 
+/** Prefilled WhatsApp message confirming a successful card payment for an order. */
+export function paymentConfirmedWhatsAppLink(
+  orderId: string,
+  paidInfo: { total: number | null; name: string | null } | null,
+) {
+  const reference = orderId ? orderId.slice(-8).toUpperCase() : "";
+  const name = paidInfo?.name ? paidInfo.name.trim() : "";
+  const greeting = name ? `Hi Gadget Zone ZA, it's ${name}. ` : "Hi Gadget Zone ZA! ";
+  const amount = paidInfo?.total
+    ? ` of ${formatRand(paidInfo.total)}`
+    : "";
+  const message =
+    `${greeting}I've just made a card payment${amount} for order ${reference}. ` +
+    `Please confirm that you've received the payment. Thank you!`;
+  return whatsappLink(message);
+}
+
 export const Route = createFileRoute("/payment")({
   validateSearch: (search: Record<string, unknown>): Search => ({
     order: typeof search["order"] === "string" ? search["order"] : undefined,
@@ -95,12 +112,14 @@ function PaymentPage() {
             Track my order
           </Link>
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            href={paymentConfirmedWhatsAppLink(order ?? "", paidInfo)}
             target="_blank"
             rel="noreferrer"
             className="text-xs font-semibold text-brand hover:underline"
           >
-            Message us on WhatsApp
+            {paid
+              ? "Tap here if WhatsApp doesn't open automatically"
+              : "Message us on WhatsApp"}
           </a>
           <Link to="/brand-new" className="text-xs text-muted-foreground hover:text-brand">
             Continue shopping
