@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { finishYocoCheckout } from "@/lib/yoco.functions";
-import { WHATSAPP_NUMBER, whatsappLink, formatRand } from "@/lib/phone-images";
+import { whatsappLink, formatRand } from "@/lib/phone-images";
 
 type Search = { order?: string | undefined; result?: string | undefined };
 
@@ -89,7 +89,7 @@ function PaymentPage() {
         </h1>
         <p className="mt-4 text-sm text-muted-foreground">
           {paid
-            ? "Thank you! We've received your payment and will start preparing your order."
+            ? "Thank you! We've received your payment — we're opening WhatsApp so you can confirm it with us."
             : result === "cancelled"
               ? "You cancelled the payment. Your order is saved — you can pay again or contact us."
               : "Something went wrong with the payment. Your order is saved — please try again."}
