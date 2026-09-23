@@ -99,7 +99,7 @@ export function HeroSlideshow() {
               <span>100% Original</span>
               <span className="text-brand">Fast delivery 2–3 days</span>
               <span>Customer satisfaction</span>
-              <span className="text-brand">50% deposit to order</span>
+              <span className="text-brand">Secure full payment with Yoco</span>
               <span>Nationwide South Africa</span>
               <span className="text-brand">
                 <a href={whatsappLink("Hi Gadget Zone ZA")} target="_blank" rel="noreferrer">
