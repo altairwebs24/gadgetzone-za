@@ -428,9 +428,9 @@ function OrdersPanel() {
     <section className="rounded-2xl border border-border bg-background p-6">
       <h2 className="text-lg font-bold">Orders</h2>
       <div className="mt-4 grid grid-cols-3 gap-3">
-        <Stat label="Total orders" value={isLoading ? "…" : String(list.length)} />
+        <Stat label="Paid orders" value={isLoading ? "…" : String(list.length)} />
         <Stat label="Last 30 days" value={isLoading ? "…" : String(last30)} />
-        <Stat label="Order value" value={isLoading ? "…" : formatRand(revenue)} />
+        <Stat label="Paid value" value={isLoading ? "…" : formatRand(revenue)} />
       </div>
 
       <div className="mt-5 space-y-3">
