@@ -409,7 +409,11 @@ function OrdersPanel() {
   const { data: orders, isLoading } = useQuery({
     queryKey: ["orders"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("orders").select("*").order("created_at", { ascending: false });
+      const { data, error } = await supabase
+        .from("orders")
+        .select("*")
+        .in("status", ["paid", "packed", "shipped", "out-for-delivery", "delivered"])
+        .order("created_at", { ascending: false });
       if (error) throw error;
       return data as OrderRow[];
     },
