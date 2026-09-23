@@ -298,9 +298,13 @@ function AdminsPanel() {
         {(admins ?? []).map((a) => (
           <li key={a.email} className="flex items-center justify-between rounded-xl bg-secondary px-4 py-2 text-sm">
             <span>{a.email}</span>
-            <button onClick={() => removeAdmin(a.email)} className="text-xs font-semibold text-muted-foreground underline">
-              Remove
-            </button>
+            {a.email.toLowerCase() === "altairwebs24@gmail.com" ? (
+              <span className="text-xs font-semibold text-muted-foreground">Protected</span>
+            ) : (
+              <button onClick={() => removeAdmin(a.email)} className="text-xs font-semibold text-muted-foreground underline">
+                Remove
+              </button>
+            )}
           </li>
         ))}
       </ul>
