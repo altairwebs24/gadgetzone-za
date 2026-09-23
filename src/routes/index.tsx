@@ -21,6 +21,7 @@ export const Route = createFileRoute("/")({
         content: "iPhone X to iPhone 17 Pro Max — brand new and pre-owned, delivered nationwide.",
       },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Index,
@@ -64,8 +65,8 @@ function Index() {
         <section className="mx-auto max-w-6xl px-5 py-16 text-center">
           <h2 className="text-3xl font-bold md:text-4xl">Ordering is simple</h2>
           <p className="mx-auto mt-3 max-w-lg text-sm text-muted-foreground">
-            50% deposit to confirm, the balance before dispatch, and nationwide courier delivery in
-            2–3 working days.
+            Pay the full amount securely with Yoco, then receive nationwide courier delivery in 2–3
+            working days.
           </p>
           <Link
             to="/how-it-works"

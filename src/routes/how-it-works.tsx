@@ -9,19 +9,20 @@ export const Route = createFileRoute("/how-it-works")({
       {
         name: "description",
         content:
-          "Gadget Zone ZA store policy: 50% deposit to confirm, final payment before dispatch, 2–3 day nationwide delivery, quality checks, warranty and returns.",
+          "Gadget Zone ZA ordering: secure full payment with Yoco, 2–3 day nationwide delivery, quality checks, warranty and returns.",
       },
       { property: "og:title", content: "How ordering works | Gadget Zone ZA" },
-      { property: "og:description", content: "Deposit, payment, delivery, warranty and returns explained." },
+      { property: "og:description", content: "Full payment, delivery, warranty and returns explained." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: HowItWorks,
 });
 
 const STEPS = [
-  { n: "01", t: "Order confirmation", d: "Place your order and pay a 50% deposit to secure your iPhone." },
-  { n: "02", t: "Final payment", d: "Settle the remaining 50% once your device is ready for dispatch." },
+  { n: "01", t: "Place your order", d: "Choose your iPhone, colour and storage, then enter your delivery details." },
+  { n: "02", t: "Secure payment", d: "Pay the full order amount securely by card with Yoco." },
   { n: "03", t: "Delivery", d: "Nationwide courier delivery within 2–3 working days, or collect in Centurion." },
   { n: "04", t: "Quality & warranty", d: "Every device is tested and 100% original, with warranty on qualifying units." },
 ];
@@ -45,8 +46,8 @@ function HowItWorks() {
         <div className="mt-6 rounded-3xl border border-border bg-secondary p-6 text-sm text-muted-foreground">
           <p className="font-semibold text-foreground">Returns</p>
           <p className="mt-1">
-            Faulty devices may be returned within the agreed warranty period. Deposits secure stock and
-            are non-refundable once an order is placed. Prices are subject to change without prior notice.
+            Faulty devices may be returned within the agreed warranty period. Prices are subject to change
+            without prior notice.
           </p>
         </div>
       </main>
