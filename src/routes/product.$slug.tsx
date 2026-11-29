@@ -30,6 +30,7 @@ export const Route = createFileRoute("/product/$slug")({
         { property: "og:title", content: `${name} | Gadget Zone ZA` },
         { property: "og:description", content: `Buy the ${name} from Gadget Zone ZA with fast nationwide delivery.` },
         { property: "og:type", content: "product" },
+        { name: "twitter:card", content: "summary" },
       ],
     };
   },

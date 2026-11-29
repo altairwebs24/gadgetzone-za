@@ -14,6 +14,8 @@ export const Route = createFileRoute("/admin")({
       { name: "description", content: "Manage Gadget Zone ZA iPhone prices and product photos." },
       { property: "og:title", content: "Store admin | Gadget Zone ZA" },
       { property: "og:description", content: "Manage Gadget Zone ZA iPhone prices and product photos." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

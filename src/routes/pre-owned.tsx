@@ -17,6 +17,7 @@ export const Route = createFileRoute("/pre-owned")({
       { property: "og:title", content: "Pre-Owned iPhones | Gadget Zone ZA" },
       { property: "og:description", content: "Clean, tested, 100% original pre-owned iPhones from R1 200." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: PreOwnedPage,

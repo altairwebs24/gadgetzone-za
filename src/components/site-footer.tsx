@@ -15,14 +15,14 @@ export function SiteFooter() {
         </div>
         <div className="text-sm">
           <h3 className="font-display text-sm font-bold uppercase tracking-[0.2em] text-brand">Visit us</h3>
-          <p className="mt-3 text-background/80">120 Ellman st, Sunderland Ridge, Centurion, 0157</p>
+          <p className="mt-3 text-background/80">34 Hebbes Street, East London, Eastern Cape, 5247, South Africa</p>
           <p className="mt-3 text-background/80">Mon – Sat · 08:00 – 17:00</p>
         </div>
         <div className="text-sm">
           <h3 className="font-display text-sm font-bold uppercase tracking-[0.2em] text-brand">Talk to us</h3>
           <p className="mt-3">
             <a href={whatsappLink("Hi Gadget Zone ZA")} target="_blank" rel="noreferrer" className="hover:text-brand">
-              WhatsApp +27 81 007 3517
+              WhatsApp +27 61 837 2308
             </a>
           </p>
           <p className="mt-2">

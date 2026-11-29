@@ -57,7 +57,7 @@ export function storageTiers(product: Product) {
   }));
 }
 
-export const WHATSAPP_NUMBER = "27810073517";
+export const WHATSAPP_NUMBER = "27618372308";
 
 export function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

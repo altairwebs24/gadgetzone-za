@@ -27,7 +27,7 @@ export function HeroSlideshow() {
       <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:items-center md:py-24">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Centurion · Nationwide delivery
+            East London · Nationwide delivery
           </span>
           <h1 className="mt-6 text-5xl font-bold leading-[0.95] md:text-7xl">
             Top-notch
@@ -103,7 +103,7 @@ export function HeroSlideshow() {
               <span>Nationwide South Africa</span>
               <span className="text-brand">
                 <a href={whatsappLink("Hi Gadget Zone ZA")} target="_blank" rel="noreferrer">
-                  +27 81 007 3517
+                  +27 61 837 2308
                 </a>
               </span>
             </span>

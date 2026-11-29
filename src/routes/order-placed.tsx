@@ -16,6 +16,7 @@ export const Route = createFileRoute("/order-placed")({
       { property: "og:title", content: "Order placed | Gadget Zone ZA" },
       { property: "og:description", content: "Your iPhone order has been received." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

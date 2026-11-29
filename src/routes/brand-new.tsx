@@ -17,6 +17,7 @@ export const Route = createFileRoute("/brand-new")({
       { property: "og:title", content: "Brand New iPhones | Gadget Zone ZA" },
       { property: "og:description", content: "Sealed, unused and 100% original iPhones delivered nationwide." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: BrandNewPage,

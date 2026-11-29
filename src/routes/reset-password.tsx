@@ -11,6 +11,8 @@ export const Route = createFileRoute("/reset-password")({
       { name: "description", content: "Choose a new password for your Gadget Zone ZA admin account." },
       { property: "og:title", content: "Reset password | Gadget Zone ZA" },
       { property: "og:description", content: "Choose a new password for your Gadget Zone ZA admin account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

@@ -16,6 +16,7 @@ export const Route = createFileRoute("/track")({
       { property: "og:title", content: "Track your order | Gadget Zone ZA" },
       { property: "og:description", content: "Follow your iPhone order from payment to delivery." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: TrackPage,

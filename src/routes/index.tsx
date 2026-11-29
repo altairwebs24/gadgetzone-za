@@ -9,7 +9,7 @@ import { productsQuery } from "@/lib/products";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Gadget Zone ZA | Brand New & Pre-Owned iPhones in Centurion" },
+      { title: "Gadget Zone ZA | Brand New & Pre-Owned iPhones in East London" },
       {
         name: "description",
         content:

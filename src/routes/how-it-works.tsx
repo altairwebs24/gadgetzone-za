@@ -23,7 +23,7 @@ export const Route = createFileRoute("/how-it-works")({
 const STEPS = [
   { n: "01", t: "Place your order", d: "Choose your iPhone, colour and storage, then enter your delivery details." },
   { n: "02", t: "Secure payment", d: "Pay the full order amount securely by card with Yoco." },
-  { n: "03", t: "Delivery", d: "Nationwide courier delivery within 2–3 working days, or collect in Centurion." },
+  { n: "03", t: "Delivery", d: "Nationwide courier delivery within 2–3 working days, or collect in East London." },
   { n: "04", t: "Quality & warranty", d: "Every device is tested and 100% original, with warranty on qualifying units." },
 ];
 

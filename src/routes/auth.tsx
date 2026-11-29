@@ -11,6 +11,8 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Secure sign in for Gadget Zone ZA store administrators." },
       { property: "og:title", content: "Admin sign in | Gadget Zone ZA" },
       { property: "og:description", content: "Secure sign in for Gadget Zone ZA store administrators." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

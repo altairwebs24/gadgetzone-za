@@ -18,6 +18,7 @@ export const Route = createFileRoute("/cart")({
       { property: "og:title", content: "Your cart | Gadget Zone ZA" },
       { property: "og:description", content: "Review your selected iPhones and complete your order." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

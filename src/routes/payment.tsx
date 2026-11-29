@@ -33,6 +33,10 @@ export const Route = createFileRoute("/payment")({
     meta: [
       { title: "Payment result | Gadget Zone ZA" },
       { name: "description", content: "Your Gadget Zone ZA card payment result." },
+      { property: "og:title", content: "Payment result | Gadget Zone ZA" },
+      { property: "og:description", content: "Your Gadget Zone ZA card payment result." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),
